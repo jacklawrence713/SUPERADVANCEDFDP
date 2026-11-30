@@ -3091,7 +3091,7 @@ export default function App(){
   var [espnS2,setEspnS2]=useState(function(){try{return localStorage.getItem('fdp_espn_s2')||"";}catch(e){return "";}});
   var [espnSWID,setEspnSWID]=useState(function(){try{return localStorage.getItem('fdp_espn_swid')||"";}catch(e){return "";}});
   var espnWorkerUrl="https://espn-proxy.fantasydraftpros.workers.dev";
-  var sleeperProxyUrl="https://sleeper-proxy.fantasydraftpros.workers.dev";
+  var sleeperProxyUrl="https://sleeper-proxy-production.jlawrence-919.workers.dev";
   var [manualRosterText,setManualRosterText]=useState("");
   var [importedTeams,setImportedTeams]=useState(function(){try{var s=localStorage.getItem('fdp_teams_v1');return s?JSON.parse(s):null;}catch(e){return null;}});
   function saveAndSetImportedTeams(teams){try{if(teams)localStorage.setItem('fdp_teams_v1',JSON.stringify(teams));else localStorage.removeItem('fdp_teams_v1');}catch(e){}setImportedTeams(teams);}
