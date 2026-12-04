@@ -2724,6 +2724,7 @@ export default function App(){
   var [faabA,setFaabA]=useState(0);
   var [faabB,setFaabB]=useState(0);
   var connectLeagueRequestIdRef=React.useRef<string|null>(null);
+  var sleeperProxyUrl="https://sleeper-proxy-production.jlawrence-919.workers.dev";
   function connectLeague(lg:any){
     console.log("[connectLeague] Connecting to league:", lg.name, lg.league_id);
     if(!lg||!lg.league_id){console.error("[connectLeague] Invalid league object");setLeagueImportErr("Invalid league data");setLeagueImportStatus("error");return;}
@@ -3091,7 +3092,6 @@ export default function App(){
   var [espnS2,setEspnS2]=useState(function(){try{return localStorage.getItem('fdp_espn_s2')||"";}catch(e){return "";}});
   var [espnSWID,setEspnSWID]=useState(function(){try{return localStorage.getItem('fdp_espn_swid')||"";}catch(e){return "";}});
   var espnWorkerUrl="https://espn-proxy.fantasydraftpros.workers.dev";
-  var sleeperProxyUrl="https://sleeper-proxy-production.jlawrence-919.workers.dev";
   var [manualRosterText,setManualRosterText]=useState("");
   var [importedTeams,setImportedTeams]=useState(function(){try{var s=localStorage.getItem('fdp_teams_v1');return s?JSON.parse(s):null;}catch(e){return null;}});
   function saveAndSetImportedTeams(teams){try{if(teams)localStorage.setItem('fdp_teams_v1',JSON.stringify(teams));else localStorage.removeItem('fdp_teams_v1');}catch(e){}setImportedTeams(teams);}
