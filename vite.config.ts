@@ -1816,36 +1816,6 @@ function spaRoutesPlugin() {
         console.log(`[spa-routes] Generated ${hubsGenerated} topical authority hubs for Phase 13.3`)
       }
 
-      // Phase 13.4: Generate Player Comparison Pages for position-specific analysis
-      const comparisonsDir = resolve(distDir, 'comparisons')
-      if (!existsSync(comparisonsDir)) mkdirSync(comparisonsDir, { recursive: true })
-
-      const comparisonPositions = ['QB', 'RB', 'WR', 'TE', 'DL', 'LB', 'DB']
-      let comparisonsGenerated = 0
-
-      for (const pos of comparisonPositions) {
-        try {
-          const posDir = resolve(comparisonsDir, pos.toLowerCase())
-          if (!existsSync(posDir)) mkdirSync(posDir, { recursive: true })
-
-          const comparisonHtml = generatePlayerComparisonPageHtml(
-            seoData.allPlayers,
-            pos,
-            appScripts,
-            appPreloads,
-            darkModeScript
-          )
-          writeFileSync(resolve(posDir, 'index.html'), comparisonHtml)
-          comparisonsGenerated++
-        } catch (e) {
-          console.error(`[spa-routes] Failed to generate ${pos} comparison page:`, e)
-        }
-      }
-
-      if (comparisonsGenerated > 0) {
-        console.log(`[spa-routes] Generated ${comparisonsGenerated} player comparison pages for Phase 13.4`)
-      }
-
       // Phase 14: Enhance Internal Linking & Related Content
       try {
         const internalLinkResult = enhanceInternalLinking(distDir)
