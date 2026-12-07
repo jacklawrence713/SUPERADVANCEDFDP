@@ -2700,6 +2700,14 @@ function tVal(side,fa){return side.reduce(function(s,x){return s+(x.pos==="PICK"
   // Paywall component for feature gating
   function PaywallCard(feature:string){return React.createElement("div",{style:{background:"#1a1829",border:"1px solid #7c4dff",borderRadius:12,padding:24,textAlign:"center"}},React.createElement("h3",{style:{color:"#7c4dff",marginBottom:12}},"Premium Feature"),React.createElement("p",{style:{color:"#9b96b8",marginBottom:16}},"Sign In to Continue"),React.createElement("button",{onClick:function(){setAuthMode("signup");},style:{background:"#7c4dff",color:"#fff",padding:"12px 24px",borderRadius:8,border:"none",fontWeight:700,cursor:"pointer"}},"Create Account"));}
 export default function App(){
+  // ===== CONFIGURATION (Must stay at top of component) =====
+  // This configuration object must be declared FIRST, before any refs or functions that use it.
+  // DO NOT MOVE OR REORDER - functions like connectLeague depend on this being available.
+  const CONFIG={
+    SLEEPER_PROXY_URL:"https://sleeper-proxy-production.jlawrence-919.workers.dev"
+  };
+
+  // ===== STATE & REFS (after config) =====
   var validTabs=["trade","league","rankings","reports","admin"];
   var [tab,setTabRaw]=useState(function(){
     var h=window.location.hash.replace("#","");if(validTabs.includes(h))return h;
@@ -2724,7 +2732,7 @@ export default function App(){
   var [faabA,setFaabA]=useState(0);
   var [faabB,setFaabB]=useState(0);
   var connectLeagueRequestIdRef=React.useRef<string|null>(null);
-  var sleeperProxyUrl="https://sleeper-proxy-production.jlawrence-919.workers.dev";
+  // ===== FUNCTIONS =====
   function connectLeague(lg:any){
     console.log("[connectLeague] Connecting to league:", lg.name, lg.league_id);
     if(!lg||!lg.league_id){console.error("[connectLeague] Invalid league object");setLeagueImportErr("Invalid league data");setLeagueImportStatus("error");return;}
@@ -2743,8 +2751,8 @@ export default function App(){
     var controllers=[new AbortController(),new AbortController()];
     var fetchTimeoutHandles=[setTimeout(function(){controllers[0].abort();},25000),setTimeout(function(){controllers[1].abort();},25000)];
     Promise.all([
-      fetch(sleeperProxyUrl+"/league/"+lg.league_id+"/rosters",{signal:controllers[0].signal}).then(function(r){clearTimeout(fetchTimeoutHandles[0]);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(function(e){clearTimeout(fetchTimeoutHandles[0]);console.error("Rosters fetch failed:",e);throw e;}),
-      fetch(sleeperProxyUrl+"/league/"+lg.league_id+"/users",{signal:controllers[1].signal}).then(function(r){clearTimeout(fetchTimeoutHandles[1]);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(function(e){clearTimeout(fetchTimeoutHandles[1]);console.error("Users fetch failed:",e);throw e;})
+      fetch(CONFIG.SLEEPER_PROXY_URL+"/league/"+lg.league_id+"/rosters",{signal:controllers[0].signal}).then(function(r){clearTimeout(fetchTimeoutHandles[0]);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(function(e){clearTimeout(fetchTimeoutHandles[0]);console.error("Rosters fetch failed:",e);throw e;}),
+      fetch(CONFIG.SLEEPER_PROXY_URL+"/league/"+lg.league_id+"/users",{signal:controllers[1].signal}).then(function(r){clearTimeout(fetchTimeoutHandles[1]);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(function(e){clearTimeout(fetchTimeoutHandles[1]);console.error("Users fetch failed:",e);throw e;})
     ]).then(function(results){
       if(connectLeagueRequestIdRef.current!==requestId){console.log("[connectLeague] Ignoring stale response");return;}
       clearTimeout(timeoutHandle);
@@ -3528,7 +3536,7 @@ export default function App(){
     setLeagueTradesLoading(true);setLeagueTrades(null);
     var weeks=[];for(var w=1;w<=17;w++){weeks.push(w);}
     Promise.all(weeks.map(function(wk){
-      return fetch(sleeperProxyUrl+"/league/"+activeLeague.league_id+"/transactions/"+wk).then(function(r){return r.ok?r.json():[];}).catch(function(){return[];});
+      return fetch(CONFIG.SLEEPER_PROXY_URL+"/league/"+activeLeague.league_id+"/transactions/"+wk).then(function(r){return r.ok?r.json():[];}).catch(function(){return[];});
     })).then(function(results){
       var allTx=[].concat.apply([],results);
       var trades=allTx.filter(function(tx){return tx.type==="trade"&&tx.status==="complete";});
@@ -3581,19 +3589,19 @@ export default function App(){
     var rpByName={},rpByNorm={};
     rankedPlayers.forEach(function(p){rpByName[p.name.toLowerCase()]=p;rpByNorm[normName(p.name)]=p;});
     var byName=rpByName;rankedPlayers.forEach(function(p){var enriched=byName[p.name.toLowerCase()]||p;});
-    fetch(sleeperProxyUrl+"/user/"+slUser.trim()).then(function(r){if(!r.ok)throw new Error("User not found");return r.json();}).then(function(u){
+    fetch(CONFIG.SLEEPER_PROXY_URL+"/user/"+slUser.trim()).then(function(r){if(!r.ok)throw new Error("User not found");return r.json();}).then(function(u){
       // Try 2026 first (dynasty offseason), fall back to 2025
-      return fetch(sleeperProxyUrl+"/user/"+u.user_id+"/leagues/nfl/2026").then(function(r){return r.json();}).then(function(leagues2026){
+      return fetch(CONFIG.SLEEPER_PROXY_URL+"/user/"+u.user_id+"/leagues/nfl/2026").then(function(r){return r.json();}).then(function(leagues2026){
         var yr="2026",leagues=leagues2026;
         if(!leagues||leagues.length===0){
-          return fetch(sleeperProxyUrl+"/user/"+u.user_id+"/leagues/nfl/2025").then(function(r){return r.json();}).then(function(l){yr="2025";leagues=l;return{leagues:leagues,yr:yr};});
+          return fetch(CONFIG.SLEEPER_PROXY_URL+"/user/"+u.user_id+"/leagues/nfl/2025").then(function(r){return r.json();}).then(function(l){yr="2025";leagues=l;return{leagues:leagues,yr:yr};});
         }
         return {leagues:leagues,yr:yr};
       }).then(function(res){
         var leagues=res.leagues,yr=res.yr;
         if(!leagues||leagues.length===0)throw new Error("No NFL leagues found for 2025 or 2026");
         var lg=leagues[0];
-        return fetch(sleeperProxyUrl+"/league/"+lg.league_id+"/rosters").then(function(r){return r.json();}).then(function(rosters){
+        return fetch(CONFIG.SLEEPER_PROXY_URL+"/league/"+lg.league_id+"/rosters").then(function(r){return r.json();}).then(function(rosters){
           var my=rosters.find(function(r){return r.owner_id===u.user_id;});
           var rec=lg.scoring_settings?lg.scoring_settings.rec:0;
           var pls=my&&my.players?my.players:[];
@@ -3612,12 +3620,12 @@ export default function App(){
   function doLeagueImport(){
     if(!leagueImportUser.trim())return;
     setLeagueImportStatus("loading");setLeagueImportErr("");setLeagueImportData(null);
-    fetch(sleeperProxyUrl+"/user/"+leagueImportUser.trim()).then(function(r){if(!r.ok)throw new Error("User not found");return r.json();}).then(function(u){
+    fetch(CONFIG.SLEEPER_PROXY_URL+"/user/"+leagueImportUser.trim()).then(function(r){if(!r.ok)throw new Error("User not found");return r.json();}).then(function(u){
       var uid=u.user_id;
       setSleeperUserId(uid);try{localStorage.setItem('fdp_sluid_v1',uid);}catch(e){}
       return Promise.all([
-        fetch(sleeperProxyUrl+"/user/"+uid+"/leagues/nfl/2025").then(function(r){return r.json();}).catch(function(){return[];}),
-        fetch(sleeperProxyUrl+"/user/"+uid+"/leagues/nfl/2026").then(function(r){return r.json();}).catch(function(){return[];})
+        fetch(CONFIG.SLEEPER_PROXY_URL+"/user/"+uid+"/leagues/nfl/2025").then(function(r){return r.json();}).catch(function(){return[];}),
+        fetch(CONFIG.SLEEPER_PROXY_URL+"/user/"+uid+"/leagues/nfl/2026").then(function(r){return r.json();}).catch(function(){return[];})
       ]).then(function(results){
         setLeagueImportData({username:u.display_name||u.username,leagues2025:results[0]||[],leagues2026:results[1]||[]});
         setLeagueImportStatus("success");
