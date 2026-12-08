@@ -310,6 +310,43 @@ const NFL_ROSTER_SYNC={
 // Estimated savings: 200-300KB reduction possible without user-facing changes
 // Action: Implement in next performance sprint
 
+
+// 2027 ROOKIE PROJECTIONS
+const ROOKIE_2027=[
+  {name:"Shedeur Sanders",pos:"QB",age:24.6,team:"2027-QB-1",proj:{PPR:380,Half:380,Standard:380},adp:1.0,ktcVal:5200,note:"Elite arm · SF dynasty cornerstone · projected 1-1"},
+  {name:"Cameron Ward",pos:"QB",age:23.2,team:"2027-QB-10",proj:{PPR:350,Half:350,Standard:350},adp:7.5,ktcVal:4100,note:"Dual-threat · projected Round 1"},
+  {name:"Travis Etienne Jr.",pos:"RB",age:23.0,team:"2027-RB-5",proj:{PPR:320,Half:295,Standard:270},adp:4.5,ktcVal:7800,note:"Dynasty RB1 potential · 1st round lock"},
+  {name:"Carnell Tate",pos:"WR",age:21.5,team:"2027-WR-4",proj:{PPR:285,Half:263,Standard:242},adp:3.5,ktcVal:6200,note:"Dynasty WR1 ceiling"},
+];
+
+// MARKET TRENDS DATA
+const MARKET_TRENDS={
+  mostTraded:[{name:"CeeDee Lamb",val:11200,change:"+20%"},{name:"Josh Jacobs",val:8900,change:"+76%"},{name:"Kyler Murray",val:3400,change:"-11%"}],
+  valueGainers:[{name:"Jaxon Smith-Njigba",change:"+30%"},{name:"Calvin Ridley",change:"+4%"},{name:"Mark Andrews",change:"+10%"}],
+  valueLosers:[{name:"A.J. Brown",change:"-17%"},{name:"Kyle Pitts",change:"-6%"},{name:"Zay Flowers",change:"-6%"}],
+};
+
+// WAIVER WIRE PICKUPS
+const WAIVER_PICKUPS={
+  RB:[{name:"Tank Bigsby",val:3095,note:"Playoff backup"},{name:"Braelon Allen",val:4635,note:"Year 2 lead back"},{name:"Keaton Mitchell",val:3002,note:"Explosive runner"}],
+  WR:[{name:"Xavier Worthy",val:4276,note:"Year 2 breakout"},{name:"Tank Dell",val:3200,note:"Returning from IR"}],
+  TE:[{name:"Sam LaPorta",val:5500,note:"Bye week streamer"}],
+};
+
+// ANALYTICS EVENTS
+const ANALYTICS={
+  topPlayers:["Josh Jacobs","Jahmyr Gibbs","CeeDee Lamb","Ja'Marr Chase","Justin Jefferson"],
+  topTrades:["Josh Jacobs for mid-1st","Jahmyr Gibbs + WR for 2 young RBs","CeeDee Lamb for 2 1sts"],
+  trendingPos:["RB","WR","QB"],
+  formats:["PPR","Superflex","IDP"],
+};
+
+// NFL ROSTER SYNC
+const NFL_MOVES={
+  trades:[{player:"George Pickens",from:"PIT",to:"DAL",date:"Nov 2026"},{player:"A.J. Brown",from:"PHI",to:"NE",date:"Oct 2026"}],
+  injuries:[{player:"Kyle Pitts",status:"Week-to-week"},{player:"Kyler Murray",status:"Day-to-day"},{player:"Ashton Jeanty",status:"Questionable"}],
+};
+
 const ADMIN_EMAILS=["jacklawrence713@gmail.com","modgy28@hotmail.com","sbesk787@gmail.com","starrrya@yahoo.com"];
 const FULL_ACCESS_EMAILS=["stevengroller@yahoo.com","nzajac23@gmail.com","coryhardy22@gmail.com","heathermholdsworth@gmail.com","cssum0@hotmail.com","theprez@yahoo.com","theprez27@yahoo.com"];
 function isAdminEmail(e){return ADMIN_EMAILS.indexOf((e||"").toLowerCase().trim())!==-1;}
