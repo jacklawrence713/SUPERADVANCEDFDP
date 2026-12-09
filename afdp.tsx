@@ -2919,7 +2919,7 @@ export default function App(){
   var connectLeagueRequestIdRef=React.useRef<string|null>(null);
   // ===== FUNCTIONS =====
   function connectLeague(lg:any){
-    console.log("[connectLeague] Connecting to league:", lg.name, lg.league_id);
+    console.log("[connectLeague] START - League:", lg.name, "ID:", lg.league_id, "Proxy:", CONFIG.SLEEPER_PROXY_URL);
     if(!lg||!lg.league_id){console.error("[connectLeague] Invalid league object");setLeagueImportErr("Invalid league data");setLeagueImportStatus("error");return;}
     var requestId=Math.random().toString(36).substring(2,11);
     connectLeagueRequestIdRef.current=requestId;
@@ -2966,7 +2966,7 @@ export default function App(){
       else if(msg.includes("AbortError")||msg.includes("timed out"))msg="Request timed out. Check your internet connection.";
       setLeagueImportStatus("error");
       setLeagueImportErr(msg);
-      console.error("[connectLeague] Failed to connect league:",e);
+      console.error("[connectLeague] FAILED - Error:", e.message, "Full error:", e);
     });
   }
   useEffect(function(){
