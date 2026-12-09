@@ -311,13 +311,7 @@ const NFL_ROSTER_SYNC={
 // Action: Implement in next performance sprint
 
 
-// 2027 ROOKIE PROJECTIONS
-const ROOKIE_2027=[
-  {name:"Shedeur Sanders",pos:"QB",age:24.6,team:"2027-QB-1",proj:{PPR:380,Half:380,Standard:380},adp:1.0,ktcVal:5200,note:"Elite arm · SF dynasty cornerstone · projected 1-1"},
-  {name:"Cameron Ward",pos:"QB",age:23.2,team:"2027-QB-10",proj:{PPR:350,Half:350,Standard:350},adp:7.5,ktcVal:4100,note:"Dual-threat · projected Round 1"},
-  {name:"Travis Etienne Jr.",pos:"RB",age:23.0,team:"2027-RB-5",proj:{PPR:320,Half:295,Standard:270},adp:4.5,ktcVal:7800,note:"Dynasty RB1 potential · 1st round lock"},
-  {name:"Carnell Tate",pos:"WR",age:21.5,team:"2027-WR-4",proj:{PPR:285,Half:263,Standard:242},adp:3.5,ktcVal:6200,note:"Dynasty WR1 ceiling"},
-];
+
 
 // MARKET TRENDS DATA
 const MARKET_TRENDS={
@@ -346,6 +340,33 @@ const NFL_MOVES={
   trades:[{player:"George Pickens",from:"PIT",to:"DAL",date:"Nov 2026"},{player:"A.J. Brown",from:"PHI",to:"NE",date:"Oct 2026"}],
   injuries:[{player:"Kyle Pitts",status:"Week-to-week"},{player:"Kyler Murray",status:"Day-to-day"},{player:"Ashton Jeanty",status:"Questionable"}],
 };
+
+
+// NEW DASHBOARD TABS NAVIGATION
+var dashboardTabs=[
+  {id:"analytics",icon:"📊",label:"Analytics"},
+  {id:"rookies",icon:"🏆",label:"2027 Rookies"},
+  {id:"market",icon:"📈",label:"Market Trends"},
+  {id:"waivers",icon:"📋",label:"Waiver Wire"},
+  {id:"trends",icon:"💹",label:"Trade Trends"}
+];
+
+
+// DASHBOARD DISPLAY COMPONENTS
+function AnalyticsDash(){var data=ANALYTICS;return React.createElement("div",{style:{padding:"16px 20px",paddingBottom:40}},React.createElement("h2",{style:{fontSize:20,fontWeight:900,color:T.purple,marginBottom:16}},"📊 Market Analytics"),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16,marginBottom:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12}},"Top Players"),data.topPlayers.map((p,i)=>React.createElement("div",{key:p,style:{padding:"8px 0",borderBottom:i<4?"1px solid "+T.border:"none",fontSize:12}},i+1+". "+p))),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16,marginBottom:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12}},"Trending Positions"),React.createElement("div",{style:{display:"flex",gap:8}},data.trendingPos.map(p=>React.createElement("span",{key:p,style:{padding:"6px 12px",background:T.purple+"22",color:T.purple,borderRadius:6,fontSize:12,fontWeight:700}},p)))),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12}},"Popular Formats"),React.createElement("div",{style:{display:"flex",gap:8}},data.formats.map(f=>React.createElement("button",{key:f,style:{padding:"8px 14px",background:T.purple+"11",border:"1px solid "+T.purple,color:T.purple,borderRadius:8,fontWeight:700,fontSize:11,cursor:"default"}},f)))));
+}
+
+function RookieDash(){var data=ROOKIE_2027;return React.createElement("div",{style:{padding:"16px 20px",paddingBottom:40}},React.createElement("h2",{style:{fontSize:20,fontWeight:900,color:T.green,marginBottom:16}},"🏆 2027 Rookie Rankings"),React.createElement("div",{style:{fontSize:12,color:T.textDim,marginBottom:16}},"Updated Dec 7, 2026"),data.map((r,i)=>React.createElement("div",{key:r.name,style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:10,padding:12,marginBottom:10}},React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},React.createElement("div",null,React.createElement("div",{style:{fontWeight:800,fontSize:13}},(i+1)+". "+r.name),React.createElement("div",{style:{fontSize:11,color:T.textDim}},r.note)),React.createElement("div",{style:{textAlign:"right"}},React.createElement("div",{style:{fontWeight:800,fontSize:12,color:T.purple}},r.ktcVal.toLocaleString()+" val"),React.createElement("div",{style:{fontSize:10,color:T.textDim}},"ADP: "+r.adp))),React.createElement("div",{style:{display:"flex",gap:6,marginTop:8,fontSize:10}},React.createElement("span",{style:{background:T.bgInput,padding:"2px 6px",borderRadius:4}},r.pos),React.createElement("span",{style:{background:T.bgInput,padding:"2px 6px",borderRadius:4}},"Age: "+(r.age||"TBD"))))));
+}
+
+function MarketDash(){var data=MARKET_TRENDS;return React.createElement("div",{style:{padding:"16px 20px",paddingBottom:40}},React.createElement("h2",{style:{fontSize:20,fontWeight:900,color:T.textPrimary,marginBottom:16}},"📈 Market Trends"),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16,marginBottom:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12,color:T.purple}},"Most Traded"),data.mostTraded.map((p,i)=>React.createElement("div",{key:p.name,style:{display:"flex",justifyContent:"space-between",padding:"8px 0",borderBottom:i<2?"1px solid "+T.border:"none",fontSize:12}},React.createElement("span",null,p.name),React.createElement("span",{style:{color:p.change.startsWith("+")?T.green:T.red,fontWeight:700}},p.change)))),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12,color:T.green}},"Gainers"),data.valueGainers.map((g,i)=>React.createElement("div",{key:g.name,style:{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:i<2?"1px solid "+T.border:"none",fontSize:11}},React.createElement("span",null,g.name),React.createElement("span",{style:{color:T.green,fontWeight:800}},g.change)))));
+}
+
+function WaiverDash(){var data=WAIVER_PICKUPS;return React.createElement("div",{style:{padding:"16px 20px",paddingBottom:40}},React.createElement("h2",{style:{fontSize:20,fontWeight:900,color:T.textPrimary,marginBottom:16}},"📋 Waiver Wire (Wks 14-17)"),Object.entries(data).map(([pos,players])=>React.createElement("div",{key:pos,style:{marginBottom:20}},React.createElement("h3",{style:{fontSize:13,fontWeight:800,color:T.purple,marginBottom:10}},pos),players.map((p,i)=>React.createElement("div",{key:p.name,style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:10,padding:10,marginBottom:8}},React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},React.createElement("div",{style:{fontSize:12,fontWeight:800}},p.name),React.createElement("span",{style:{fontSize:11,color:T.purple,fontWeight:800,background:T.purple+"22",padding:"2px 8px",borderRadius:4}},p.val.toLocaleString())),React.createElement("div",{style:{fontSize:10,color:T.textDim,marginTop:4}},p.note))))));
+}
+
+function TrendsDash(){var data={buy:["Josh Jacobs explosive return","Calvin Ridley WR6 breakout","Jahmyr Gibbs locked in"],sell:["Derrick Henry age cliff","Kyler Murray concussion risk","A.J. Brown high ankle"],neutral:["Derek Carr steady","Mark Andrews sell-high","Zay Flowers health dependent"]};return React.createElement("div",{style:{padding:"16px 20px",paddingBottom:40}},React.createElement("h2",{style:{fontSize:20,fontWeight:900,color:T.textPrimary,marginBottom:16}},"💹 Trade Trends Report"),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16,marginBottom:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12,color:T.green}},"🟢 BUY SIGNALS"),data.buy.map((s,i)=>React.createElement("div",{key:s,style:{padding:"6px 0",fontSize:11,color:T.textSub,borderLeft:"2px solid "+T.green,paddingLeft:10,borderBottom:i<2?"1px solid "+T.border:"none"}},"• "+s))),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16,marginBottom:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12,color:T.red}},"🔴 SELL SIGNALS"),data.sell.map((s,i)=>React.createElement("div",{key:s,style:{padding:"6px 0",fontSize:11,color:T.textSub,borderLeft:"2px solid "+T.red,paddingLeft:10,borderBottom:i<2?"1px solid "+T.border:"none"}},"• "+s))),React.createElement("div",{style:{background:T.bgCard,border:"1px solid "+T.border,borderRadius:12,padding:16}},React.createElement("h3",{style:{fontSize:14,fontWeight:800,marginBottom:12,color:T.gold}},"🟡 NEUTRAL"),data.neutral.map((s,i)=>React.createElement("div",{key:s,style:{padding:"6px 0",fontSize:11,color:T.textSub,borderLeft:"2px solid "+T.gold,paddingLeft:10,borderBottom:i<2?"1px solid "+T.border:"none"}},"• "+s))));
+}
 
 const ADMIN_EMAILS=["jacklawrence713@gmail.com","modgy28@hotmail.com","sbesk787@gmail.com","starrrya@yahoo.com"];
 const FULL_ACCESS_EMAILS=["stevengroller@yahoo.com","nzajac23@gmail.com","coryhardy22@gmail.com","heathermholdsworth@gmail.com","cssum0@hotmail.com","theprez@yahoo.com","theprez27@yahoo.com"];
@@ -2872,7 +2893,7 @@ export default function App(){
   };
 
   // ===== STATE & REFS (after config) =====
-  var validTabs=["trade","league","rankings","reports","admin"];
+  var validTabs=["trade","league","rankings","reports","analytics","rookies","market","waivers","trends","admin"];
   var [tab,setTabRaw]=useState(function(){
     var h=window.location.hash.replace("#","");if(validTabs.includes(h))return h;
     var path=window.location.pathname;
@@ -9580,6 +9601,7 @@ export default function App(){
     ),
 
     // ════ REPORTS TAB ════
+    tab==="analytics"&&React.createElement(AnalyticsDash),tab==="rookies"&&React.createElement(RookieDash),tab==="market"&&React.createElement(MarketDash),tab==="waivers"&&React.createElement(WaiverDash),tab==="trends"&&React.createElement(TrendsDash),
     tab==="reports"&&React.createElement("div",{style:{paddingBottom:80}},
       // sub-nav pills
       React.createElement("div",{style:{position:"relative",borderBottom:"1px solid "+T.border}},
